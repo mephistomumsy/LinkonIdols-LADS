@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffffff00;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ffffff;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px 2px 15px;
+      margin-bottom: 10px;
+    }
+
+    .logo img {
+      height: 30px;
+    }
+
+    .logo span {
+      color: #ffffffa1;
+      font-size: 12px;
+      margin-top: -20px;
+      margin-left: -6px;
+    }
+
+    /* Sidebar transition */
+    #sidebar {
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* Collapsed state */
+    #sidebar.collapsed {
+      width: 80px;
+    }
+    #sidebar.collapsed .text-label {
+      display: none;
+    }
+
+    /* Mobile overlay mode */
+    @media (max-width: 768px) {
+      #sidebar {
+        position: fixed;
+        left: 0;
+        top: 48px;
+        bottom: 0;
+        width: 240px;
+        background-color: #0f0f0f;
+        border-right: 1px solid #282828;
+        transform: translateX(-100%);
+        z-index: 50;
+      }
+      #sidebar.open {
+        transform: translateX(0);
+      }
+      #sidebar.collapsed {
+        width: 240px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#0f0f0f] text-white font-sans select-none">
+  <!-- HEADER -->
+  <header class="flex items-center justify-between px-4 py-2 sticky top-0 bg-[#0f0f0f] z-50 border-b border-[#282828]">
+    <div class="flex items-center space-x-4">
+      <button id="menuToggle" aria-label="Menu" class="p-2 hover:bg-[#272727] rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="white" viewBox="0 0 24 24" stroke="none">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a href="#" class="logo">
+        <img src="assets/images/logo.png" alt="YouTube Logo" />
+        <span>MY</span>
+      </a>
+    </div>
+
+    <div class="flex flex-1 max-w-xl mx-4 relative hidden sm:flex">
+      <input
+        type="text"
+        placeholder="Search"
+        class="w-full rounded-l-full bg-[#121212] px-4 py-2 text-white placeholder:text-white/60 focus:outline-none"
+      />
+      <button class="bg-[#262626] px-4 rounded-r-full hover:bg-[#3d3d3d] flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0a7 7 0 1 0-9.9 0 7 7 0 0 0 9.9 0z" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <button class="hidden sm:flex items-center text-white bg-[#282828] hover:bg-[#3d3d3d] rounded-full px-3 py-1 font-semibold text-sm">
+        <span class="mr-2 text-xl font-bold">+</span> Create
+      </button>
+      <button class="relative hover:bg-[#3d3d3d] rounded-full p-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" class="h-6 w-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0 1 18 14.158V11a6 6 0 1 0-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9"/>
+        </svg>
+        <span class="absolute -top-1 -right-1 bg-red-600 rounded-full text-[10px] font-bold px-[6px] leading-none">
+          9+
+        </span>
+      </button>
+      <div class="cursor-pointer rounded-full h-8 w-8 bg-zinc-600 text-center text-xs text-white font-medium flex items-center justify-center select-none">n</div>
+    </div>
+  </header>
+
+  <main class="flex h-[calc(100vh-48px)] overflow-hidden select-text">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="flex flex-col w-60 bg-[#0f0f0f] border-r border-[#282828] px-4 pt-4 overflow-y-auto">
+      <nav class="flex flex-col space-y-3 text-sm font-medium">
+        <a href="#home" class="flex items-center space-x-4 text-white hover:bg-[#272727] rounded-md px-3 py-2">
+          <img src="assets/images/icon/home.png" alt="Home" class="h-5 w-5 flex-shrink-0">
+          <span class="text-label">Home</span>
+        </a>
+        <a href="#shorts" class="flex items-center space-x-4 text-white hover:bg-[#272727] rounded-md px-3 py-2">
+          <img src="assets/images/icon/shorts.png" alt="Shorts" class="h-5 w-5 flex-shrink-0">
+          <span class="text-label">Shorts</span>
+        </a>
+        <a href="#subscription" class="flex items-center space-x-4 text-white hover:bg-[#272727] rounded-md px-3 py-2">
+          <img src="assets/images/icon/subscription.png" alt="Subscriptions" class="h-5 w-5 flex-shrink-0">
+          <span class="text-label">Subscriptions</span>
+        </a>
+        <a href="#history" class="flex items-center space-x-4 text-white hover:bg-[#272727] rounded-md px-3 py-2">
+          <img src="assets/images/icon/history.png" alt="History" class="h-5 w-5 flex-shrink-0">
+          <span class="text-label">History</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Content -->
+    <section class="flex-1 flex flex-col overflow-y-auto py-4 px-6 transition-all duration-300">
+      <!-- Tabs -->
+      <nav class="flex items-center space-x-6 border-b border-[#282828] pb-2 mb-4 text-sm text-white/80">
+        <a href="#" class="hover:text-white transition">Home</a>
+        <a href="#" class="font-semibold text-white border-b-2 border-white pb-1 cursor-default">Videos</a>
+        <a href="#" class="hover:text-white transition">Shorts</a>
+        <a href="#" class="hover:text-white transition">Live</a>
+        <a href="#" class="hover:text-white transition">Playlists</a>
+      </nav>
+
+      <!-- Filters -->
+      <div class="flex space-x-2 mb-6 overflow-x-auto">
+        <button class="bg-white text-black rounded-md px-3 py-1 font-semibold cursor-default whitespace-nowrap">Latest</button>
+        <button class="bg-[#272727] text-white rounded-md px-3 py-1 font-semibold hover:bg-[#3b3b3b] whitespace-nowrap">Popular</button>
+        <button class="bg-[#272727] text-white rounded-md px-3 py-1 font-semibold hover:bg-[#3b3b3b] whitespace-nowrap">Oldest</button>
+      </div>
+
+      <!-- Video Grid -->
+      <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-8"></div>
+    </section>
+  </main>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    menuToggle.addEventListener('click', () => {
+      if (window.innerWidth <= 768) {
+        // Mobile: overlay open/close
+        sidebar.classList.toggle('open');
+      } else {
+        // Desktop: collapse/expand
+        sidebar.classList.toggle('collapsed');
+      }
+    });
+
+    // Optional: close sidebar if user clicks outside (mobile only)
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    });
+  </script>
+
+  <script src="video.js"></script>
+</body>
+</html>

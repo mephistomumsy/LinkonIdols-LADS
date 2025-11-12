@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouTube Clone</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/output.css">
+
+</head>
+<body class="bg-[#0f0f0f] text-white font-sans select-none">
+  <!-- HEADER -->
+  <header class="flex items-center justify-between px-4 py-2 sticky top-0 bg-[#0f0f0f] z-50 border-b border-[#282828]">
+    <div class="flex items-center space-x-4">
+      <button id="menuButton" aria-label="Menu" class="p-2 hover:bg-[#272727] rounded-full">
+        <!-- Hamburger icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="white" viewBox="0 0 24 24" stroke="none">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a href="#" class="logo">
+        <img src="assets/images/logo.png" alt="YouTube Logo" />
+        <span>MY</span>
+      </a>
+    </div>
+
+    <div class="flex flex-1 max-w-xl mx-4 relative">
+      <input
+        type="text"
+        placeholder="Search"
+        class="w-full rounded-l-full bg-[#121212] px-4 py-2 text-white placeholder:text-white/60 focus:outline-none"
+      />
+      <button class="bg-[#262626] px-4 rounded-r-full hover:bg-[#3d3d3d] flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0a7 7 0 1 0-9.9 0 7 7 0 0 0 9.9 0z" />
+        </svg>
+      </button>
+      <button class="ml-2 bg-[#262626] rounded-full hover:bg-[#3d3d3d] flex items-center justify-center w-9 h-9" aria-label="Search mic">
+        <img src="assets/images/icon/mic.png" alt="Mic" class="h-5 w-5 object-contain">
+      </button>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <button class="flex items-center text-white bg-[#282828] hover:bg-[#3d3d3d] rounded-full px-3 py-1 font-semibold text-sm">
+        <span class="mr-2 text-xl font-bold">+</span> Create
+      </button>
+      <button class="relative hover:bg-[#3d3d3d] rounded-full p-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" class="h-6 w-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0 1 18 14.158V11a6 6 0 1 0-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9"/>
+        </svg>
+        <span class="absolute -top-1 -right-1 bg-red-600 rounded-full text-[10px] font-bold px-[6px] leading-none">9+</span>
+      </button>
+      <div class="cursor-pointer rounded-full h-8 w-8 bg-zinc-600 text-center text-xs text-white font-medium flex items-center justify-center select-none">n</div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop"></div>
+
+  <main class="flex h-[calc(100vh-48px)] overflow-hidden select-text">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="flex flex-col px-2 pt-4">
+      <nav class="flex flex-col space-y-2 text-sm font-medium">
+        <a href="#home"><img src="assets/images/icon/home.png"><span>Home</span></a>
+        <a href="#shorts"><img src="assets/images/icon/shorts.png"><span>Shorts</span></a>
+        <a href="#subscriptions"><img src="assets/images/icon/subscription.png"><span>Subscriptions</span></a>
+
+        <h4>You</h4>
+        <a href="#history"><img src="assets/images/icon/history.png"><span>History</span></a>
+        <a href="#playlist"><img src="assets/images/icon/playlist.png"><span>Playlists</span></a>
+        <a href="#downloads"><img src="assets/images/icon/download.png"><span>Downloads</span></a>
+
+        <h4>Subscriptions</h4>
+        <a href="#"><img src="https://yt3.ggpht.com/ytc/AMLnZu97xkKKLuMrEb5vK6spqbfEPYTPSfWMcge-0xRS=s88-c-k-c0x00ffffff-no-rj" class="rounded-full"><span>SYLUS</span></a>
+        <a href="#"><img src="https://yt3.ggpht.com/ytc/AMLnZu_TeA8Vljghz6lpLVOCm0o_xKwR46s-0DRwlRtimg=s88-c-k-c0x00ffffff-no-rj" class="rounded-full"><span>ZAYNE</span></a>
+        <a href="#"><img src="https://yt3.ggpht.com/ytc/AMLnZu8P0JwQNkfdPhZMOpl6vTo3ErTAmRZdIyVKK9qv=s88-c-k-c0x00ffffff-no-rj" class="rounded-full"><span>XAVIER</span></a>
+      </nav>
+    </aside>
+
+    <section class="flex-1 flex flex-col overflow-y-auto py-4 px-6">
+      <nav class="flex items-center space-x-8 border-b border-[#282828] pb-2 mb-4 text-sm text-white/80">
+        <a href="#" class="hover:text-white transition">Home</a>
+        <a href="#" class="font-semibold text-white border-b-2 border-white pb-1 cursor-default">Videos</a>
+        <a href="#" class="hover:text-white transition">Shorts</a>
+        <a href="#" class="hover:text-white transition">Live</a>
+      </nav>
+
+      <div class="flex space-x-2 mb-6">
+        <button class="bg-white text-black rounded-md px-3 py-1 font-semibold cursor-default">Latest</button>
+        <button class="bg-[#272727] text-white rounded-md px-3 py-1 font-semibold hover:bg-[#3b3b3b]">Popular</button>
+      </div>
+
+      <div id="videoGrid" class="grid grid-cols-4 gap-x-5 gap-y-8"></div>
+    </section>
+  </main>
+<script>
+const menuButton = document.getElementById("menuButton");
+const sidebar = document.getElementById("sidebar");
+const backdrop = document.querySelector(".sidebar-backdrop");
+
+function toggleSidebar() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const isPortrait = height > width; // true if vertical
+
+  if (width > 1024 || !isPortrait) {
+    // Desktop and iPad horizontal: collapsible sidebar
+    sidebar.classList.toggle("collapsed");
+    sidebar.classList.remove("active");
+    backdrop.classList.remove("active");
+  } else {
+    // Mobile and iPad vertical: slide-in sidebar
+    sidebar.classList.toggle("active");
+    backdrop.classList.toggle("active");
+    sidebar.classList.remove("collapsed");
+  }
+}
+
+menuButton.addEventListener("click", toggleSidebar);
+
+backdrop.addEventListener("click", () => {
+  sidebar.classList.remove("active");
+  backdrop.classList.remove("active");
+});
+</script>
+
+
+
+
+ <script src="video.js"></script>
+</body>
+</html>
